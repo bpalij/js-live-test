@@ -30,7 +30,25 @@ var crayola1990 = [
 ];
 
 function slugify(names) {
-    // TODO
+    const slugifyItem = (item) => {
+        return item.trim().toLowerCase().split(' ').join('-');
+    }
+
+    const slugs = names.map(slugifyItem);
+
+    const slugCount = {};
+
+    const numberedSlugs = slugs.map(slug => {
+        if (!slugCount[slug]) {
+            slugCount[slug] = 1;
+            return slug;
+        } else {
+            slugCount[slug]+=1;
+            return `${slug}-${slugCount[slug]}`;
+        }
+    });
+
+    return(numberedSlugs);
 }
 
 console.log(slugify(crayola1990));

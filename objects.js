@@ -7,6 +7,14 @@ var me = {
     'hair color': 'brown'
 };
 
+me.name = 'Bohdan Palii';
+me.age = 30;
+me['hair color'] = 'brown';
+me.city = 'Kyiv';
+
+
+
 
 // 2. Iterate over the object and print the property (key) names.
 //    Expected: name, age, hair color, city (order may vary)
+console.log(Object.keys(me).join(', '))
